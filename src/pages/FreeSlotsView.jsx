@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { ArrowLeft, Loader2, Users, ChevronDown, Download } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { useTheme } from "@/utils/theme";
+import SlotThemeBackground from "@/components/SlotThemeBackground";
 
 const DoomMaskIcon = ({ size = 24, className = "" }) => (
   <svg 
@@ -424,8 +425,9 @@ export default function FreeSlotsView() {
                             >
                               <div className="flex items-center justify-center min-h-[48px] w-full h-full">
                                 {isFree ? (
-                                  <span className="px-3 py-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-xs tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)]">
-                                    FREE
+                                  <span className="relative overflow-hidden slot-card-bg px-3 py-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-xs tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)] inline-flex items-center justify-center">
+                                    <SlotThemeBackground type="free" compact />
+                                    <span className="relative z-10">FREE</span>
                                   </span>
                                 ) : (
                                   <span className="opacity-20">-</span>
@@ -481,9 +483,10 @@ export default function FreeSlotsView() {
                               {freeTimes.map((time) => (
                                 <div
                                   key={time}
-                                  className="flex items-center justify-center p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium"
+                                  className="relative overflow-hidden slot-card-bg flex items-center justify-center p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium"
                                 >
-                                  {time}
+                                  <SlotThemeBackground type="free" compact />
+                                  <span className="relative z-10">{time}</span>
                                 </div>
                               ))}
                             </div>

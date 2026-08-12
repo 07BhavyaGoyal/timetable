@@ -511,4 +511,16 @@
   color: #fbbf24 !important;
   background-color: rgba(251, 191, 36, 0.15) !important;
   border: 1px solid rgba(251, 191, 36, 0.25);
-}
+}
+
+/* Stark & Latverian Timetable Slot Card Enhancements */
+.theme-ironman .slot-card-bg {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.12), inset 0 0 12px rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(251, 191, 36, 0.25) !important;
+}
+
+.theme-doom .slot-card-bg {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15), inset 0 0 12px rgba(16, 185, 129, 0.06) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+

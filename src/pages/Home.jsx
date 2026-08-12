@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { useTheme } from "@/utils/theme";
+import SlotThemeBackground from "@/components/SlotThemeBackground";
 
 const DoomMaskIcon = ({ size = 24, className = "" }) => (
   <svg 
@@ -1156,10 +1157,13 @@ export function HomeSite() {
     if (isDesktop) {
       if (isUnselectedElective) {
         return (
-          <div className="flex flex-col h-full w-full p-1.5 rounded-lg border border-dashed border-amber-500/40 bg-amber-500/5 text-amber-300 transition-all justify-center items-center text-center overflow-hidden">
-            <span className="font-share-tech font-bold text-[9px] uppercase tracking-wider leading-none mb-0.5">ELECTIVE</span>
-            <span className="font-semibold text-[10px] leading-tight mb-1 text-amber-400/80">Configure slot</span>
-            <span className="text-[8px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold uppercase tracking-wider">Select</span>
+          <div className="relative overflow-hidden slot-card-bg flex flex-col h-full w-full p-1.5 rounded-lg border border-dashed border-amber-500/40 bg-amber-500/5 text-amber-300 transition-all justify-center items-center text-center">
+            <SlotThemeBackground type="elective" />
+            <div className="relative z-10 flex flex-col items-center justify-center">
+              <span className="font-share-tech font-bold text-[9px] uppercase tracking-wider leading-none mb-0.5">ELECTIVE</span>
+              <span className="font-semibold text-[10px] leading-tight mb-1 text-amber-400/80">Configure slot</span>
+              <span className="text-[8px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold uppercase tracking-wider">Select</span>
+            </div>
           </div>
         );
       }
@@ -1167,11 +1171,14 @@ export function HomeSite() {
       if (isExpanded) {
         return (
           <>
-            <div className={`flex flex-col h-full w-full p-2 rounded-lg transition-all justify-center items-center text-center overflow-hidden ${getTypeColors(type)}`}>
-              <span className="font-bold text-[9px] uppercase tracking-wider truncate max-w-full leading-none mb-0.5">{cleanCode}</span>
-              {note && <span className="text-[8px] text-amber-400 font-mono leading-none mb-0.5 font-bold uppercase tracking-wider">{note}</span>}
-              <span className="font-semibold text-[11px] leading-tight mb-1 line-clamp-2 w-full break-words">{name}</span>
-              <div className="flex items-center gap-1 shrink-0">
+            <div className={`relative overflow-hidden slot-card-bg flex flex-col h-full w-full p-2 rounded-lg transition-all justify-center items-center text-center ${getTypeColors(type)}`}>
+              <SlotThemeBackground type={type} />
+              <div className="relative z-10 flex flex-col justify-center items-center gap-0.5 mb-0.5 opacity-90 w-full">
+                <span className="font-bold text-[9px] uppercase tracking-wider truncate max-w-full leading-none mb-0.5">{cleanCode}</span>
+                {note && <span className="text-[8px] text-amber-400 font-mono leading-none mb-0.5 font-bold uppercase tracking-wider">{note}</span>}
+              </div>
+              <span className="relative z-10 font-semibold text-[11px] leading-tight mb-1 line-clamp-2 w-full break-words">{name}</span>
+              <div className="relative z-10 flex items-center gap-1 shrink-0">
                 <span className={`text-[8px] px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap uppercase tracking-wider ${getTypeBadgeColors(type)}`}>
                   {type}
                 </span>
@@ -1183,8 +1190,9 @@ export function HomeSite() {
               </div>
             </div>
 
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[240px] px-4 py-4 rounded-xl shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col justify-center items-center text-center backdrop-blur-3xl border border-white/20 bg-zinc-950">
-              <div className="flex flex-col justify-center items-center gap-1 mb-3 opacity-90 w-full">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[240px] px-4 py-4 rounded-xl shadow-[0_0_30px_rgba(0,0,0,0.8)] flex flex-col justify-center items-center text-center backdrop-blur-3xl border border-white/20 bg-zinc-950 overflow-hidden slot-card-bg">
+              <SlotThemeBackground type={type} />
+              <div className="relative z-10 flex flex-col justify-center items-center gap-1 mb-3 opacity-90 w-full">
                 <div className={`font-orbitron font-bold text-[12px] uppercase tracking-wider break-all text-center w-full ${getTypeColors(type).split(' ').find(c => c.startsWith('text-'))}`}>
                   {cleanCode}
                   {note && <div className="text-[10px] text-amber-400 font-mono mt-0.5 font-bold uppercase tracking-wider">{note}</div>}
@@ -1196,8 +1204,8 @@ export function HomeSite() {
                   </div>
                 )}
               </div>
-              <div className="font-space-grotesk font-bold text-[14px] leading-snug mb-3 w-full break-words whitespace-normal text-center text-white">{name}</div>
-              <div className="flex items-center gap-1.5 mb-4 shrink-0">
+              <div className="relative z-10 font-space-grotesk font-bold text-[14px] leading-snug mb-3 w-full break-words whitespace-normal text-center text-white">{name}</div>
+              <div className="relative z-10 flex items-center gap-1.5 mb-4 shrink-0">
                 <span className={`text-[10px] px-2.5 py-1 rounded shadow-sm whitespace-nowrap uppercase tracking-wider ${getTypeBadgeColors(type)}`}>
                   {type}
                 </span>
@@ -1212,7 +1220,7 @@ export function HomeSite() {
                   e.stopPropagation();
                   if (onEdit) onEdit();
                 }}
-                className="font-space-grotesk text-[11px] font-bold bg-white text-black px-4 py-2 rounded-lg hover:bg-white/90 transition-all shadow active:scale-[0.98] w-full shrink-0"
+                className="relative z-10 font-space-grotesk text-[11px] font-bold bg-white text-black px-4 py-2 rounded-lg hover:bg-white/90 transition-all shadow active:scale-[0.98] w-full shrink-0"
               >
                 {isElective ? "Select Elective" : "Edit Slot"}
               </button>
@@ -1222,8 +1230,9 @@ export function HomeSite() {
       }
 
       return (
-        <div className={`flex flex-col h-full w-full p-2 rounded-lg transition-all justify-center items-center text-center overflow-hidden ${getTypeColors(type)}`}>
-          <div className="flex flex-col justify-center items-center gap-0.5 mb-1 opacity-90 w-full">
+        <div className={`relative overflow-hidden slot-card-bg flex flex-col h-full w-full p-2 rounded-lg transition-all justify-center items-center text-center ${getTypeColors(type)}`}>
+          <SlotThemeBackground type={type} />
+          <div className="relative z-10 flex flex-col justify-center items-center gap-0.5 mb-1 opacity-90 w-full">
             <span className="font-bold text-[9px] uppercase tracking-wider line-clamp-2 break-all w-full leading-tight">
               {cleanCode}
               {note && <span className="block text-[8px] text-amber-400 font-mono font-bold mt-0.5 leading-none uppercase tracking-wider">{note}</span>}
@@ -1235,8 +1244,8 @@ export function HomeSite() {
               </span>
             )}
           </div>
-          <span className="font-semibold text-[11px] leading-tight mb-1 line-clamp-3 w-full break-words text-white" title={name}>{name}</span>
-          <div className="flex items-center gap-1 shrink-0">
+          <span className="relative z-10 font-semibold text-[11px] leading-tight mb-1 line-clamp-3 w-full break-words text-white" title={name}>{name}</span>
+          <div className="relative z-10 flex items-center gap-1 shrink-0">
             <span className={`text-[8px] px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap uppercase tracking-wider ${getTypeBadgeColors(type)}`}>
               {type}
             </span>
@@ -1252,19 +1261,21 @@ export function HomeSite() {
 
     if (isUnselectedElective) {
       return (
-        <div className="flex flex-col w-full p-3 border border-dashed border-amber-500/40 bg-amber-500/5 text-amber-300 rounded-xl">
-          <div className="flex justify-between items-start mb-1 gap-3">
+        <div className="relative overflow-hidden slot-card-bg flex flex-col w-full p-3 border border-dashed border-amber-500/40 bg-amber-500/5 text-amber-300 rounded-xl">
+          <SlotThemeBackground type="elective" />
+          <div className="relative z-10 flex justify-between items-start mb-1 gap-3">
             <span className="font-bold text-xs uppercase tracking-wider">ELECTIVE</span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold uppercase tracking-wider">Select</span>
           </div>
-          <div className="font-semibold text-sm leading-snug mb-1 text-amber-200/80">Tap to select subject</div>
+          <div className="relative z-10 font-semibold text-sm leading-snug mb-1 text-amber-200/80">Tap to select subject</div>
         </div>
       );
     }
 
     return (
-      <div className={`flex flex-col w-full p-3 border rounded-xl ${getTypeColors(type)}`}>
-        <div className="flex justify-between items-start mb-1 gap-3">
+      <div className={`relative overflow-hidden slot-card-bg flex flex-col w-full p-3 border rounded-xl ${getTypeColors(type)}`}>
+        <SlotThemeBackground type={type} />
+        <div className="relative z-10 flex justify-between items-start mb-1 gap-3">
           <span className="font-bold text-xs uppercase tracking-wider break-all min-w-0 flex-1">
             {cleanCode}
             {note && <span className="text-[9px] text-amber-400 font-mono ml-2 font-bold uppercase tracking-wider">({note})</span>}
@@ -1280,10 +1291,10 @@ export function HomeSite() {
             )}
           </div>
         </div>
-        <div className="font-semibold text-sm leading-snug mb-2 text-white">{name}</div>
-        <div className="text-xs opacity-80 mt-auto flex items-center gap-1 w-full">
-          <MapPin size={12} className="shrink-0" />
-          <span className="break-all min-w-0 flex-1">{loc || "TBA"}</span>
+        <div className="relative z-10 font-semibold text-sm leading-snug mb-2 text-white">{name}</div>
+        <div className="relative z-10 text-xs opacity-80 mt-auto flex items-center gap-1 w-full">
+          <MapPin size={10} />
+          <span className="truncate flex-1">{loc || "TBA"}</span>
         </div>
       </div>
     );
@@ -1647,8 +1658,9 @@ export function HomeSite() {
                                   {cellData ? (
                                     renderCellContent(cellData, true, isExpanded, () => openSlotModal(day, time, cellData))
                                   ) : (
-                                    <div className="flex items-center justify-center h-full w-full opacity-0 hover:opacity-100 transition-opacity">
-                                      <Plus size={14} className="text-white/30" />
+                                    <div className="relative overflow-hidden slot-card-bg flex items-center justify-center h-full w-full opacity-40 hover:opacity-100 transition-opacity rounded-md border border-dashed border-white/10">
+                                      <SlotThemeBackground type="empty" compact />
+                                      <Plus size={14} className="text-white/30 relative z-10" />
                                     </div>
                                   )}
                                 </td>
